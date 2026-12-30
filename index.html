@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Love Test 💖</title>
+<meta name="claude:search" content="A romantic surprise page with a short love quiz in Hinglish. Each right answer unlocks the next question, then a red heart and teddy reveal a love message. Pink theme with floating heart balloons.">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#ffd9e6;--bg2:#ffeef3;--card:#fff;--ink:#5a1232;--rose:#e0245e;--soft:#ffe3ec;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#3a0b22;--bg2:#1f0613;--card:#4a1430;--ink:#ffe3ec;--rose:#ff5c8a;--soft:#611c40;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#3a0b22;--bg2:#1f0613;--card:#4a1430;--ink:#ffe3ec;--rose:#ff5c8a;--soft:#611c40;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Quicksand,sans-serif;font-weight:700;color:var(--ink);background:linear-gradient(var(--bg1),var(--bg2));overflow-x:hidden}
+main{position:relative;z-index:2;min-height:100%;display:grid;place-items:center;padding:20px}
+.card{width:min(100%,400px);background:var(--card);border:3px dashed var(--rose);border-radius:32px;padding:32px 22px;text-align:center;animation:pop .5s ease}
+h1,h2{font-family:Pacifico,cursive;font-weight:400;color:var(--rose);line-height:1.5}
+h2{font-size:1.4rem;margin:10px 0 18px}
+p{margin:10px 0}
+button{font:inherit;cursor:pointer;color:var(--ink);background:var(--soft);border:2px solid transparent;border-radius:50px;padding:13px 20px}
+button:hover,button:focus-visible{border-color:var(--rose)}
+.opt{display:block;width:100%;margin:10px 0}
+.main{background:var(--rose);color:#fff;margin-top:14px}
+.wrong{animation:shake .4s;opacity:.5}
+.hearts{font-size:1.3rem;letter-spacing:4px}
+#msg{min-height:1.5em;color:var(--rose)}
+.gift{background:none;border:0;padding:0;font-size:6rem;line-height:1.2;animation:beat 1.2s infinite}
+.love{font-family:Pacifico,cursive;font-size:2.1rem;color:var(--rose);line-height:1.6;animation:pop .8s ease}
+.fly{position:fixed;bottom:-80px;z-index:1;pointer-events:none;animation:up linear forwards}
+@keyframes up{to{transform:translate(30px,-120vh) rotate(20deg)}}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+@keyframes beat{50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.fly{display:none}}
+</style>
+</head>
+<body>
+<main><div class="card" id="card"></div></main>
+<script>
+/* ===== YAHAN APNE SAWAL AUR JAWAB LIKHO =====
+   q = sawal, options = 4 options,
+   sahi = sahi option ka number (1, 2, 3 ya 4) */
+const NAME = "Diksha";
+const QUIZ = [
+  { q: "Hamari jodi mein zyada pyaara kaun hai?", options: ["Main", "Aap madam ji", "Pata nhi", "Koi nahi"], sahi: 2 },
+  { q: "Mujhe sabse zyada kya pasand hai?", options: ["Phone", "Neend", "Apki smile", "Food"], sahi: 3 },
+  { q: "Jab Aap gussa hoti ho to main kya karta hoon?", options: ["Manata hoon", "So jata hoon", "Bhaag jata hoon", "Ulta gussa"], sahi: 1 },
+  { q: "Main apse kitna pyar karta hoon ?", options: ["Thoda sa", "Theek-thaak", "Bahut", "Beintehaa pyar"], sahi: 4 },
+  { q: "Hamari pehli fight kab hui thi ?", options: ["20th December", "No clue", "Hui nhi h abhi", "Pata nhi"], sahi: 1 },
+  { q: "Mera favourite nickname apke liye ?", options: ["Jaan", "Baby", "Mera golla", "Paglu"], sahi: 3 },
+  { q: "Meri favourit dish ?", options: ["Rajma-chawal", "Paneer", "Kadhi", "Chhole"], sahi: 1 },
+  { q: "Date par kahan chalein ? Apka favourite jo apne bataya tha ??", options: ["Movie", "Long drive", "Cafe", "Mandir"], sahi: 2 },
+  { q: "Ladai ke baad pehle sorry kaun bolta hai ?", options: ["Your Paglu", "Aap", "Dono", "Koi nahi"], sahi: 1 },
+  { q: "Apki sabse pyaari cheez, jo mujhe sabse jyada pasand hai ?", options: ["Aankhein", "Smile", "hairs", "Sab kuch"], sahi: 4 },
+  { q: "My favourite dessert ?", options: ["Gulab jamun", "Rasmalai", "Apki kissi madam ji🥰", "Ladooo"], sahi: 3 }
+];
+/* ============================================ */
+
+const card = document.getElementById("card");
+let i = 0;
+
+function show(html) {
+  card.style.animation = "none";
+  card.offsetWidth;
+  card.style.animation = "";
+  card.innerHTML = html;
+}
+
+function start() {
+  show(`<div style="font-size:4rem">💌</div><h1>Hey ${NAME}❤️</h1>
+    <p>Apke liye ek surprise hai… par pehle ek chhotu sa test pass karna padega 😌</p>
+    <button class="main" id="go">Test Start💕</button>`);
+  document.getElementById("go").onclick = ask;
+}
+
+function ask() {
+  const item = QUIZ[i];
+  show(`<div class="hearts">${"❤️".repeat(i)}${"🤍".repeat(QUIZ.length - i)}</div>
+    <h2>${item.q}</h2><div id="opts"></div><p id="msg" aria-live="polite"></p>`);
+  const msg = document.getElementById("msg");
+  let done = false;
+  item.options.forEach((text, n) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.textContent = text;
+    b.onclick = () => {
+      if (done) return;
+      if (n + 1 === item.sahi) {
+        done = true;
+        b.classList.add("main");
+        msg.textContent = "Sahi jawab meri laado🥰";
+        burst(12);
+        i++;
+        setTimeout(i < QUIZ.length ? ask : surprise, 1200);
+      } else {
+        b.classList.remove("wrong");
+        b.offsetWidth;
+        b.classList.add("wrong");
+        msg.textContent = "Arre nahi 🥺 ek baar aur socho ji";
+      }
+    };
+    document.getElementById("opts").appendChild(b);
+  });
+}
+
+function surprise() {
+  show(`<h1>Test pass! 🎉</h1><p>Ab apna gift lijiye... Please touch Teddy or Heart ❤️</p>
+    <button class="gift" aria-label="Dil">❤️</button> <button class="gift" aria-label="Teddy">🧸</button>
+    <div id="love" aria-live="polite"></div>`);
+  card.querySelectorAll(".gift").forEach(g => g.onclick = () => {
+    document.getElementById("love").innerHTML =
+      `<p class="love">I love you Soooo much ❤️${NAME} 💖</p>`;
+    burst(50);
+  });
+}
+
+function balloon(delay = 0) {
+  setTimeout(() => {
+    const h = document.createElement("div");
+    const icons = ["🎈", "💗", "💖", "❤️", "💕"];
+    h.className = "fly";
+    h.textContent = icons[Math.floor(Math.random() * icons.length)];
+    if (h.textContent !== "🎈") h.style.filter = "drop-shadow(0 4px 4px #e0245e55)";
+    h.style.left = Math.random() * 95 + "vw";
+    h.style.fontSize = 18 + Math.random() * 34 + "px";
+    h.style.animationDuration = 5 + Math.random() * 6 + "s";
+    h.onanimationend = () => h.remove();
+    document.body.appendChild(h);
+  }, delay);
+}
+function burst(n) { for (let k = 0; k < n; k++) balloon(k * 60); }
+
+burst(15);
+setInterval(() => { if (!document.hidden) balloon(); }, 450);
+start();
+</script>
+</body>
+</html>
